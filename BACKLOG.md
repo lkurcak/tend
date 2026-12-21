@@ -2,8 +2,26 @@
 
 ## Now
 
+1. Owner: [Who releases tend, and when](backlog/releases.md)
+
 ## Later
 
+- [Stop the whole process tree](backlog/process-tree.md): on Linux and macOS a restart kills
+  only the job's own process, so whatever it started keeps running (the README's `cargo run`
+  leaves its server holding the port), and SIGINT or SIGTERM sent to tend alone leaves every
+  job running.
+- [Keep a job's last output, and don't spin on a closed stream](backlog/run-loop-streams.md):
+  output still in the pipe when a job exits is lost in about one run in eight, and hooks
+  never see it; a job that closes stdout keeps tend at 100% CPU.
+- [Small CLI bugs](backlog/cli-bugs.md): `delete --all --confirm --exclude keep` deletes
+  `keep`; `list` writes color codes into pipes and under `NO_COLOR`; failing commands exit 0;
+  a job name like `../x` is saved outside `~/.tend/jobs`.
+- [Tests](backlog/tests.md): tend has none. First swap `dirs-next` (no release since 2020, ten
+  crates in Cargo.lock) for `std::env::home_dir()`, so a test can move the home folder on
+  Windows too. Then the job files that older versions wrote, job selection, and hooks.
+- [Cleanup](backlog/cleanup.md): the job-selection arguments are copied into five commands,
+  the stdout and stderr callbacks and the two restart arms are copies, commented-out code
+  and an unused derive remain, and the README's build badge shows the release workflow.
 - Run as a daemon, and as a service on Windows, where
   [windows-service](https://github.com/mullvad/windows-service-rs) might help (was #47).
 - An interactive mode, to start and stop jobs while tend runs (was #48).
@@ -15,3 +33,5 @@
 - A TUI (was #79).
 
 ## Done
+
+- A review of tend, which left five findings under Later and one decision for the owner.
