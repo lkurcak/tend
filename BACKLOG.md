@@ -2,10 +2,10 @@
 
 ## Now
 
-1. Owner: [Who releases tend, and when](backlog/releases.md)
-
 ## Later
 
+- [What winget asks of a package](backlog/winget-fields.md), with the next release: a privacy
+  policy, its `PrivacyUrl` in the manifest, and the license, which the manifest has half of.
 - [Stop the whole process tree](backlog/process-tree.md): on Linux and macOS a restart kills
   only the job's own process, so whatever it started keeps running (the README's `cargo run`
   leaves its server holding the port), and SIGINT or SIGTERM sent to tend alone leaves every
@@ -34,4 +34,5 @@
 
 ## Done
 
+- A version bump that lands on main releases tend, as the owner decided.
 - A review of tend, which left five findings under Later and one decision for the owner.

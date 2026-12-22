@@ -25,8 +25,8 @@ None of this changes what tend does, so it should come after the tests in
   `Event` says `RestartStrategy` where it means `RestartBehavior`, the type of `Job::restart`.
   The `#[allow(clippy::unsafe_derive_deserialize)]` on `Job` looks dead but isn't: clippy
   fails without it.
-- **The README's "Build status" badge shows the release workflow**, which runs only on
-  release tags, so it reports the last release rather than the build.
+- **The README's "Build status" badge shows the release workflow**, which on most
+  pushes finds no new version and does nothing, so it says little about the build.
   `actions/workflows/ci.yml/badge.svg` shows CI. folktime and split-paragraphs use the same
   old-style badge URL, so this could be a forge check: a README's badges should name a
   workflow the repo has, and its CI.
