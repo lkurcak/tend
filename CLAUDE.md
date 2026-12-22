@@ -30,3 +30,11 @@ default branch, so it has to be true there.
 - On "go", read `BACKLOG.md` and continue with the first item under Now that you can do:
   not the owner's, and not one still waiting for its date. Tell the owner which of theirs
   are waiting.
+
+## Decisions
+
+- tend releases when a version bump lands on `main` (owner, Dec 2026). A pull request that
+  changes what users get also bumps the version in `Cargo.toml` and `Cargo.lock`: the patch
+  number for a fix, the minor one for a feature. Landing it publishes to crates.io, GitHub,
+  Homebrew and winget (`.github/workflows/release.yml`), which can't be taken back. One that
+  changes nothing for users (docs, CI, tests) leaves the version alone.
