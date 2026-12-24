@@ -37,6 +37,22 @@ never killed it.
 - Every kill is SIGKILL, which gives a job no chance to clean up. SIGTERM to the group first,
   with a few seconds' grace before SIGKILL, fits in the same change.
 
+A scratch copy with the `ProcessGroup::leader()` line put back showed two things the fix has
+to handle as well:
+
+- **A job that reads the terminal hangs.** Jobs inherit tend's stdin, and a process group in
+  the background is stopped (`SIGTTIN`) when it reads the terminal: `sh -c 'read x'` sat in
+  state `T` until it was killed. Give jobs `Stdio::null()` as stdin, which cured it: they read
+  end of file. Nothing can then be typed into a job, but with several running, which of them
+  got the line was a matter of luck anyway.
+- **A job that exits by itself gets an error.** `terminate_process` signals it all the same,
+  and with its group gone, tend prints "failed to stop process: No such process". Skip the
+  kill's error then, but not the kill: what the job left running is still in the group.
+
+Stopping also has to cut a restart's delay short. Both restart arms sleep, for up to 60
+seconds, without listening for the cancel message, so a job in its delay would hold up tend's
+exit until the deadline.
+
 Land it with integration tests (the harness is in [tests.md](tests.md)) that count what's
 left running after a hook restart, and after SIGINT and SIGTERM sent to tend alone. The
 daemon item under Later needs this first.
