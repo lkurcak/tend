@@ -8,10 +8,18 @@ updates:
     schedule:
       interval: "weekly"
 
+  # The workflows' actions are pinned to commits, as a tag can be pointed at
+  # other code. This moves the pins: one pull request a month, to releases a
+  # week old or more, by when a hijacked one has mostly been found.
   - package-ecosystem: "github-actions"
-    commit-message:
-      prefix: "chore"
-      include: "scope"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+      include: "scope"
