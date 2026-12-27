@@ -4,6 +4,13 @@
 
 ## Later
 
+- [On Windows, a job's exit now waits for everything it started](backlog/windows-exit.md), since
+  process-wrap 11: a job that leaves something running isn't restarted. No release has it yet, so
+  fix it before the next one.
+- [`create` takes the job's own options for tend's](backlog/create-options.md): `tend create types
+  tsc -w` saves `tsc` without its `-w`, replaces any job called `types`, and exits 0.
+- [A save that fails empties the job's file](backlog/job-files.md), and `disable` still exits 0.
+  Even `edit NAME hook list`, which only prints, saves, so it can lose a job.
 - [What winget asks of a package](backlog/winget-fields.md), with the next release: a privacy
   policy, its `PrivacyUrl` in the manifest, and the license, which the manifest has half of.
 - [A job that can't start, or prints a byte that isn't UTF-8, is dropped without a
@@ -19,8 +26,13 @@
   output still in the pipe when a job exits is lost in about one run in eight, and hooks
   never see it; a job that closes stdout keeps tend at 100% CPU.
 - [Small CLI bugs](backlog/cli-bugs.md): `delete --all --confirm --exclude keep` deletes
-  `keep`; `list` writes color codes into pipes and under `NO_COLOR`; failing commands exit 0;
-  a job name like `../x` is saved outside `~/.tend/jobs`.
+  `keep`; a bare `tend disable` disables every job; `list` writes color codes into pipes and
+  under `NO_COLOR`; failing commands exit 0; a job name like `../x` is saved outside
+  `~/.tend/jobs`.
+- On Windows, `tend create web npm run dev` can't start: npm, npx, yarn and tsc are `.cmd` files,
+  and Rust finds a bare name only as `.exe` (read in std's source, not tried). Try `.cmd` and
+  `.bat` too, or say in the README to write `npm.cmd`. Its `%TIME%` example also needs another
+  command (`cmd -- /C time /T`): typed in cmd, it's filled in once, as the job is created.
 - `tend list | head -1` panics once the pipe closes, as `println!` does. `tend run | head -1`
   aborts, and leaves the jobs that aren't printing running: a closed output should end `list`
   quietly, and stop the jobs in `run`.
@@ -45,6 +57,8 @@
 
 ## Done
 
+- A third review of tend, which left five findings: four new items under Later, and four more bugs
+  in [cli-bugs.md](backlog/cli-bugs.md).
 - A second review of tend, which left five findings: four new items under Later, and what the
   fix in [process-tree.md](backlog/process-tree.md) missed.
 - A version bump that lands on main releases tend, as the owner decided.

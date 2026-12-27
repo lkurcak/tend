@@ -45,6 +45,8 @@ to handle as well:
   state `T` until it was killed. Give jobs `Stdio::null()` as stdin, which cured it: they read
   end of file. Nothing can then be typed into a job, but with several running, which of them
   got the line was a matter of luck anyway.
+  Only on Unix, though: Windows' `timeout` refuses to run without a console to read ("Input
+  redirection is not supported"), and the `cmd` example in EXAMPLES.md waits with it.
 - **A job that exits by itself gets an error.** `terminate_process` signals it all the same,
   and with its group gone, tend prints "failed to stop process: No such process". Skip the
   kill's error then, but not the kill: what the job left running is still in the group.
