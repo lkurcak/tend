@@ -7,6 +7,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # By a week after it's out, a hijacked version has mostly been found. Security
+    # fixes don't wait.
+    cooldown:
+      default-days: 7
 
   # The workflows' actions are pinned to commits, as a tag can be pointed at
   # other code. This moves the pins: one pull request a month, to releases a
