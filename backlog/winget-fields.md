@@ -33,3 +33,7 @@ What they asked of gud, and where tend stands:
   `Cargo.toml` says `Unlicense OR MIT`. Fix it in the same pull request, and see whether the
   next update undoes it: komac may take it from GitHub, which could want a fix in forge's
   workflow instead.
+- Homebrew's formula is wrong in the same way (`Formula/tend.rb` in homebrew-tap): `license
+  "Unlicense"`, which should be `any_of: ["Unlicense", "MIT"]`, and a description from before
+  `Cargo.toml`'s, which the tap's README has too. Of the formulas for forge, gud, t-lang, typr and
+  tend, only tend's has another license than its crate. That they match could be a forge check.
