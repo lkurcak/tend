@@ -20,3 +20,15 @@ Each was reproduced against a scratch `HOME`, and each wants a test from the har
 4. **A job name is used as a path.** `tend create ../x echo` exits 0 and writes `~/.tend/x`,
    outside the jobs folder, where `list` never finds it. An absolute name writes the job at
    that path. Refuse names that hold a path separator or are `.` or `..`.
+5. **`tend disable` with nothing after it disables every job**, and says nothing. A bare
+   `tend enable` then turns on the ones that were off on purpose too. `delete` asks for a name,
+   `--group`, `--job` or `--all` (its `ArgGroup` in `src/args.rs`): these two should as well.
+6. **`--template` overrides `--restart-strategy`.** `create -t port-forward --restart-strategy
+   immediate` saves `ExponentialBackoff`, as `apply_template` sets it, on every load too. What the
+   user asked for should win.
+7. **`run` doesn't say which jobs it leaves out.** `run --job a b`, with `b` disabled or not there,
+   runs `a` and exits 0. It should name `b`.
+8. **`tend list --no-color` is refused**, and so is `run --verbose`: both options only work before
+   the command, and no command's help lists them. `global = true` would do, once `create` can tell
+   its own options from the job's ([create-options.md](create-options.md)): before that, it would
+   take a job's `-v` too.
