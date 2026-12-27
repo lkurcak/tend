@@ -12,7 +12,8 @@
 - [A save that fails empties the job's file](backlog/job-files.md), and `disable` still exits 0.
   Even `edit NAME hook list`, which only prints, saves, so it can lose a job.
 - [What winget asks of a package](backlog/winget-fields.md), with the next release: a privacy
-  policy, its `PrivacyUrl` in the manifest, and the license, which the manifest has half of.
+  policy, its `PrivacyUrl` in the manifest, and the license, which the manifest has half of, and so
+  has Homebrew's formula.
 - [A job that can't start, or prints a byte that isn't UTF-8, is dropped without a
   word](backlog/dropped-jobs.md): no message, no restart, exit 0, and in the second case the
   process is left running.
@@ -20,6 +21,8 @@
   only the job's own process, so whatever it started keeps running (the README's `cargo run`
   leaves its server holding the port), and SIGINT or SIGTERM sent to tend alone leaves every
   job running.
+- [After a long outage, a job waits 60 seconds at every restart for hours](backlog/backoff.md): the
+  count behind the delays has no limit, and a minute of running takes off only one.
 - A hook's restart kills the old process only after the backoff's delay, up to 60 seconds in
   which it runs on, unread. Kill it first, then wait, in both restart arms of `src/job/run.rs`.
 - [Keep a job's last output, and don't spin on a closed stream](backlog/run-loop-streams.md):
@@ -27,8 +30,8 @@
   never see it; a job that closes stdout keeps tend at 100% CPU.
 - [Small CLI bugs](backlog/cli-bugs.md): `delete --all --confirm --exclude keep` deletes
   `keep`; a bare `tend disable` disables every job; `list` writes color codes into pipes and
-  under `NO_COLOR`; failing commands exit 0; a job name like `../x` is saved outside
-  `~/.tend/jobs`.
+  under `NO_COLOR`, and sorts nothing; failing commands exit 0; a job name like `../x` is saved
+  outside `~/.tend/jobs`, and an editor's backup in there runs as a second job.
 - On Windows, `tend create web npm run dev` can't start: npm, npx, yarn and tsc are `.cmd` files,
   and Rust finds a bare name only as `.exe` (read in std's source, not tried). Try `.cmd` and
   `.bat` too, or say in the README to write `npm.cmd`. Its `%TIME%` example also needs another
@@ -57,6 +60,9 @@
 
 ## Done
 
+- A fourth review of tend, which left four findings: one new item under Later, three more bugs and a
+  better fix for `list`'s colors in [cli-bugs.md](backlog/cli-bugs.md), and Homebrew's half of the
+  license in [winget-fields.md](backlog/winget-fields.md).
 - A third review of tend, which left five findings: four new items under Later, and four more bugs
   in [cli-bugs.md](backlog/cli-bugs.md).
 - A second review of tend, which left five findings: four new items under Later, and what the
